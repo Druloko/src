@@ -1,0 +1,24 @@
+slam_toolbox:
+  ros__parameters:
+    # Configuración básica
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    
+    # Parámetros del mapa
+    resolution: 0.05
+    max_laser_range: 8.0
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+    
+    # Parámetros de optimización
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    
+    # Parámetros de loop closure
+    loop_closure_rate: 1.0
+    loop_closure_search_range: 8.0
